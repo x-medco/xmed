@@ -4,7 +4,7 @@ import { products, fetchProductBySlug, fetchRelatedProducts, siteConfig } from '
 import ProductClient from '@/components/ProductClient';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -13,7 +13,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = await fetchProductBySlug(params.slug);
+  const { slug } = await params;
+  const product = await fetchProductBySlug(slug);
   if (!product) return {};
   
   const title = `${product.name} ${product.strength} | HPLC Tested Peptide — X-Med`;
@@ -47,7 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const product = await fetchProductBySlug(params.slug);
+  const { slug } = await params;
+  const product = await fetchProductBySlug(slug);
   if (!product) return notFound();
   
   const related = await fetchRelatedProducts(product);

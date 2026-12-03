@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, Suspense } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCart } from '@/lib/cart-context';
@@ -11,7 +11,8 @@ import { motion } from 'framer-motion';
 function ThankYouContent() {
   const { clear } = useCart();
   const params = useSearchParams();
-  const sessionId = params.get('session_id') || `XM-${Math.floor(100000 + Math.random() * 900000)}`;
+  const [fallbackId] = useState(() => `XM-${Math.floor(100000 + Math.random() * 900000)}`);
+  const sessionId = params.get('session_id') || fallbackId;
   const isDemo = params.get('demo') === '1';
 
   useEffect(() => {

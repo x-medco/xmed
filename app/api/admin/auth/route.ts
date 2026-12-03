@@ -14,7 +14,7 @@ const dbConfig = {
 };
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const auth = cookieStore.get('admin_auth')?.value;
   
   if (auth === 'true') {

@@ -17,9 +17,6 @@ export default function Header() {
   const isMailSubdomain = typeof window !== 'undefined' && 
     (window.location.hostname.startsWith('mail.') || window.location.hostname.startsWith('mail.localhost'));
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/mail') || pathname.startsWith('/verify') || isAdminSubdomain || isMailSubdomain) {
-    return null;
-  }
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -56,6 +53,10 @@ export default function Header() {
     setMobileMenuOpen(false);
     setSearchOpen(false);
   }, [pathname]);
+
+  if (pathname.startsWith('/admin') || pathname.startsWith('/mail') || pathname.startsWith('/verify') || isAdminSubdomain || isMailSubdomain) {
+    return null;
+  }
 
   const navLinks = [
     { name: 'Shop', href: '/products', hasDropdown: false },

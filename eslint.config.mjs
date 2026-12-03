@@ -1,0 +1,17 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  {
+    rules: {
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/purity": "warn",
+      "react/no-unescaped-entities": "warn",
+    },
+  },
+  globalIgnores([".next/**", ".open-next/**", "out/**", "build/**", "next-env.d.ts", "android/**", ".android-admin/**"]),
+]);
+
+export default eslintConfig;

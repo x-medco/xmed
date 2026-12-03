@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import type { Product } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
@@ -26,7 +26,7 @@ export default function ShopClient({ products, categories }: ShopClientProps) {
   const [sortOption, setSortOption] = useState(initialSort);
 
   // Sync state with URL if they change externally (e.g. back button)
-  useMemo(() => {
+  useEffect(() => {
     setActiveCategory(searchParams.get('category') || '');
     setSearchQuery(searchParams.get('search') || '');
     setSortOption(searchParams.get('sort') || 'popular');
