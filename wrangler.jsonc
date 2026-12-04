@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "x-med-shop",
+  "name": "xmed",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-29",
   "compatibility_flags": [
@@ -14,9 +14,15 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "x-med-shop"
+      "service": "xmed"
     }
   ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://x-med.pro",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://vhqzdmucrbcdubscyrpl.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZocXpkbXVjcmJjZHVic2N5cnBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTczNzksImV4cCI6MjA5ODkzMzM3OX0.JFLHeuyuifGyYCahd7N8nmGCEn2Aa9lF8_nviUCgZBY",
+    "TURNSTILE_ENABLED": "false"
+  },
   "observability": {
     "enabled": true
   }
